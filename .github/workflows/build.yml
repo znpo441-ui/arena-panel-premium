@@ -71,6 +71,15 @@ jobs:
             ~/.gradle/caches
             ~/.gradle/wrapper
           key: ${{ runner.os }}-android-${{ hashFiles('buildozer.spec') }}-v1
+          restore-keys: |
+            ${{ runner.os }}-android-
+
+      - name: Refresh cached python-for-android source
+        run: |
+          if [ -d .buildozer/android/platform/python-for-android/.git ]; then
+            git -C .buildozer/android/platform/python-for-android fetch --depth=1 origin develop
+            git -C .buildozer/android/platform/python-for-android checkout -B develop FETCH_HEAD
+          fi
 
       - name: Install Buildozer
         run: |
@@ -93,11 +102,9 @@ jobs:
                       args_body = open(
                           extra_manifest_application_xml, 'rt'
                       ).read()
-                      args_body = args_body.replace('"', '\\"')
                       args_body = args_body.replace('\n', ' ').replace('\t', ' ')
-                      cmd.append(
-                          '--extra-manifest-application-xml="{}"'.format(args_body)
-                      )
+                      cmd.append('--extra-manifest-application-xml')
+                      cmd.append(args_body)
 
           """
           if source.count(marker) != 1:

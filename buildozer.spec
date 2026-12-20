@@ -20,7 +20,7 @@ android.gradle_dependencies = dev.rikka.shizuku:api:13.1.5, dev.rikka.shizuku:pr
 android.enable_androidx = True
 android.permissions = android.permission.INTERNET, android.permission.SYSTEM_ALERT_WINDOW
 
-orientation = all
+orientation = portrait
 
 fullscreen = 0
 

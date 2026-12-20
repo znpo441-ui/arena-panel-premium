@@ -29,7 +29,7 @@ android.minapi = 21
 android.ndk = 28c
 android.skip_update = True
 
-p4a.branch = 9205f9f4ba8596f55dd2842750b42f3b5729ca2f
+p4a.branch = develop
 
 [buildozer]
 

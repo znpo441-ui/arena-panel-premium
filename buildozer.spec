@@ -11,11 +11,16 @@ source.dir = .
 
 source.include_exts = py,kv,png,jpg
 
-version = 1.0
+version = 1.0.1
 
 requirements = python3,kivy
+android.add_src = android_src
+android.extra_manifest_application_arguments = android/shizuku_provider.xml
+android.gradle_dependencies = dev.rikka.shizuku:api:13.1.5, dev.rikka.shizuku:provider:13.1.5
+android.enable_androidx = True
+android.permissions = android.permission.INTERNET, android.permission.SYSTEM_ALERT_WINDOW
 
-orientation = portrait
+orientation = all
 
 fullscreen = 0
 

@@ -24,6 +24,8 @@ android.minapi = 21
 android.ndk = 28c
 android.skip_update = True
 
+p4a.branch = v2026.05.09
+
 [buildozer]
 
 log_level = 2

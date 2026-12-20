@@ -25,7 +25,7 @@ orientation = portrait
 fullscreen = 0
 
 android.api = 35
-android.minapi = 21
+android.minapi = 23
 android.ndk = 28c
 android.skip_update = True
 
